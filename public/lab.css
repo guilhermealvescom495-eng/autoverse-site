@@ -1,0 +1,135 @@
+/* V7.3 • Design Lab */
+.studio-grid{scroll-margin-top:96px}
+.studio-controls{min-width:0;grid-template-columns:minmax(0,1fr);gap:14px}
+.studio-controls select{min-width:0;font-size:13px;padding:12px 8px}
+.studio-controls label{min-width:0;grid-template-columns:minmax(0,1fr)}
+.studio-controls .camera-buttons{display:grid;grid-template-columns:34px repeat(3,1fr);gap:5px}
+.studio-controls .camera-buttons button{padding:8px 3px;font-size:12px}
+.studio-controls button:not(.primary){font-size:13px}
+.studio-controls .tools,.save-tools{display:flex;gap:4px}
+.studio-controls .tools{border-bottom:1px solid #ffffff23}
+.tools button,.save-tools button{flex:1;padding-inline:5px}
+.tools button{border:0;border-radius:0;background:transparent;border-bottom:2px solid transparent;color:var(--muted);padding:10px 2px}
+.tools button[aria-pressed=true]{border-color:var(--accent);color:#fff2da}
+.tools button:hover{color:white}
+.settings-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+.tone-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:8px}
+.tone-row label{cursor:pointer;display:flex;align-items:center;font-size:12px}
+.tone-row input[type=color]{border-radius:5px;width:36px;height:30px;padding:2px;cursor:pointer}
+.studio-controls .paint-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;gap:10px 6px;padding:3px 0}
+.paint-presets button{width:31px;height:31px;border:1px solid #ffffff55;background:linear-gradient(142deg,#ffffff40,#ffffff06 37%,#0001 50%,#0005 88%),var(--paint);box-shadow:inset 0 1px 2px #ffffff15}
+#rimColors button{box-shadow:inset 0 0 0 3px #171818,0 0 0 1px #76766f}
+.paint-presets button[aria-pressed=true]{outline-color:#f5e8cc}
+#kits{display:grid;gap:7px}
+#kits label{display:flex;align-items:center;gap:11px;cursor:pointer;padding:9px 10px;border:1px solid var(--line);border-radius:6px}
+#kits label:has(:checked){color:#f8ead1;border-color:var(--accent)}
+#kits input{width:16px;height:16px;accent-color:var(--accent)}
+.studio-controls .options{border-block:1px solid var(--line);padding:0;font-size:13px;color:var(--muted)}
+.options summary{cursor:pointer;padding:13px 0}
+.options button,.options label{width:100%;margin:0 0 12px}
+#resetStyle{border:0;background:transparent;color:var(--muted);padding:3px 0}
+#resetStyle:hover{color:white}
+#parts{position:absolute;display:flex;justify-content:center;gap:5px;flex-wrap:wrap;bottom:13px;left:8px;right:8px;z-index:2}
+#parts button{background:#141615db;color:#e8e3d8;border-color:#ffffff35;backdrop-filter:blur(8px);padding:10px 12px;font-size:12px}
+#parts button:hover{border-color:var(--accent)}
+#parts button[aria-pressed=true]{background:#e8e3d8;color:#191914}
+#parts #openAll{color:#e2c99f;border-color:#bfad8f}
+.stage-label{max-width:calc(100% - 150px);line-height:1.4}
+#studioLoading{z-index:2}
+#studioPhoto{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;container-type:size}
+#studioPhoto .photocar{width:min(100cqw,149.81cqh);transform:scale(var(--zoom,1))}
+.photographic{background:#151614!important}
+.photographic .stage-label{color:white!important;text-shadow:0 1px 5px black;padding:6px 8px;background:#1119;border-radius:3px}
+.photographic[data-light=night] .photocar{filter:brightness(.7) sepia(.26) hue-rotate(168deg) saturate(1.35)}
+.photographic[data-light=day] .photocar{filter:brightness(1.17)}
+.photocar{width:100%;aspect-ratio:400/267;position:relative;isolation:isolate}
+.photocar img,.photocar .layer,.photocar .aero{width:100%;height:100%;position:absolute;inset:0;display:block;pointer-events:none}
+.photocar .layer{isolation:isolate}
+.photocar .layer:after{content:"";position:absolute;inset:0;background:var(--tone);mix-blend-mode:color}
+.photocar .layer img,#detail #preview .photocar .layer img{filter:grayscale(1) brightness(var(--value)) contrast(var(--contrast,1))}
+.photocar .mask-def{position:absolute;top:0;left:0;width:0;height:0}
+#detail .swatches{display:grid;grid-template-columns:repeat(10,minmax(0,38px));gap:10px}
+#detail .swatches button{width:100%;height:auto;aspect-ratio:1;padding:0;max-width:30px}
+#detail .swatches span{grid-column:1/-1}
+#detail .swatches button[aria-pressed=true]{outline-width:1px}
+#detail .visual .photocar img{object-fit:fill}
+@media(min-width:801px){
+ .studio-grid{background:#141513}
+ .stage{height:clamp(405px,72svh,760px)!important}
+}
+@media(min-width:801px) and (max-width:1050px){
+ #parts{max-width:340px;margin:auto}
+ #parts button{min-width:29%;padding:9px 5px}
+}
+@media(max-width:800px){
+ .stage{position:sticky;top:82px;z-index:3;height:clamp(265px,55vw,390px)!important}
+ .studio-controls{padding:20px 6%!important}
+ .studio-controls .paint-presets{grid-template-columns:repeat(10,minmax(0,1fr))}
+ #parts button{padding:9px 7px;font-size:11px}
+ .stage-label{max-width:calc(100% - 116px)}
+}
+@media(max-width:560px){
+ .stage{top:87px;height:clamp(270px,72vw,368px)!important}
+ .stage:not(:fullscreen) #car3d{height:calc(100% - 53px);margin-top:15px}
+ #parts{max-width:340px;display:grid;grid-template-columns:repeat(3,1fr);margin:auto;bottom:7px;gap:4px}
+ #parts button{padding:8px 2px;font-size:11px}
+ .studio-controls .paint-presets{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .stage-label{top:13px}
+ #detail .swatches{grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center}
+ .photographic .stage-label{letter-spacing:.06em}
+}
+@media(max-height:570px){.stage{position:relative;top:0}}
+.stage:fullscreen{height:100svh!important;top:0;position:fixed}
+#inspection{position:absolute;inset:0;display:grid;place-items:center;padding:48px 0 52px}
+#inspection img{width:100%;height:100%;min-height:0;min-width:0;position:absolute;inset:0;padding:inherit;object-fit:contain}
+#inspection span{position:absolute;left:16px;top:42px;font-size:12px;color:#eee;background:#161614ba;padding:5px 9px}
+#stillTools{position:absolute;bottom:10px;left:6px;right:6px;display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+#stillTools button{background:#141615e8;border:1px solid #ffffff45;font-size:12px;padding:9px 10px}
+#stillTools button[aria-pressed=true]{border-color:var(--accent);color:#ebd5af}
+#photoToggle{color:#ebd5af}
+.stage.photographic #studioPhoto{bottom:29px}
+.stage.photographic #studioPhoto .photocar{width:min(100cqw,149.81cqh)}
+@media (max-width:1100px){
+ #stillTools button{font-size:11px;padding:8px}
+ .stage:not(:fullscreen) #car3d{height:calc(100% - 55px);margin-top:18px}
+}
+@media (max-width:560px){
+ #inspection span{font-size:10px;left:8px;top:33px;padding:3px 7px}
+ #stillTools button{padding:7px 6px}
+ #stillTools{bottom:4px}
+ #inspection{padding:45px 0 65px}
+ .stage.photographic #studioPhoto{bottom:42px}
+ .stage.photographic .stage-label{top:8px}
+}
+@media (min-width:1101px){
+ .stage:not(:fullscreen) #car3d{height:calc(100% - 40px);margin-top:6px}
+}
+.filters .only3d{display:flex;align-items:center;gap:9px;cursor:pointer;color:var(--accent);flex:0 0 auto;min-width:0;padding:12px 8px}
+.filters #only3d{width:15px;height:15px;accent-color:var(--accent);margin:0}
+.badge3d{margin-left:7px;border:1px solid #c9b89b80;letter-spacing:.08em;font:10px Arial;padding:3px 5px;border-radius:3px}
+.model-file{font-size:12px;text-align:center;color:var(--accent)}
+#parts.suv{max-width:520px;margin:auto}
+#parts.suv button{flex:1 1 21%;padding:8px 3px}
+@media(max-width:560px){
+ #parts.suv{grid-template-columns:repeat(4,1fr);max-width:none}
+ #parts.suv button{font-size:10px;line-height:1.05}
+ .filters .only3d{flex-basis:100%}
+ .stage:has(#parts.suv) #car3d{height:calc(100% - 75px)}
+}
+#detail #preview.wide-photo:not(.is-brabus),.wide-photo .photocar{aspect-ratio:2}
+.stage.photographic #studioPhoto.wide-photo .photocar{width:min(100cqw,200cqh)}
+/* A cena só se torna visível depois de o WebGL desenhar o primeiro quadro. */
+.stage #studioLoading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;color:#eee8da;letter-spacing:.12em;text-transform:uppercase;font:500 11px Arial,sans-serif;pointer-events:none}
+.stage[data-light=day] #studioLoading{color:#161913}
+#studioLoading i{width:23px;height:23px;border:1px solid #b9b7ae55;border-top-color:currentColor;border-radius:50%;animation:avspin .8s linear infinite}
+@keyframes avspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#studioLoading i{animation:none}}
+#detail #preview.live3d {display:block;aspect-ratio:auto;overflow:hidden;height:auto;border:0;background:none}
+#preview.live3d .stage:not(:fullscreen){position:relative;top:0;min-height:0;height:clamp(280px,44vh,430px)!important;width:100%;border-radius:6px!important}
+#preview.live3d .stage:not(:fullscreen) #car3d{height:calc(100% - 50px);margin-top:15px}
+#preview.live3d .stage:not(:fullscreen) #parts{flex-wrap:wrap;justify-content:center}
+#preview.live3d .stage:not(:fullscreen) #parts button{padding:7px 8px;font-size:11px}
+@media(max-width:580px){
+ #preview.live3d .stage:not(:fullscreen) #car3d{height:calc(100% - 80px)}
+ #preview.live3d .stage:not(:fullscreen) #parts button{padding:6px 4px;font-size:10px}
+}

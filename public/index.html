@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AutoVerse • Coleção, Studio e anúncios</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="signature.css">
+    <link rel="stylesheet" href="lab.css">
+    <script defer src="paint.js"></script>
+    <link rel="stylesheet" href="market.css">
+    <script defer src="catalogo.js"></script>
+    <script defer src="app.js"></script>
+    <script defer src="photo.js"></script>
+    <script defer src="models.js"></script>
+    <script defer src="studio.js"></script>
+    <script defer src="lab.js"></script>
+    <script defer src="premium.js"></script>
+    <script defer src="market.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="#home">AUTO<span>VERSE</span><small> / MOTOR CULTURE</small></a>
+      <nav>
+        <a href="#home" class="startlink">Início</a>
+        <a href="#catalog" id="navCatalog">Coleção</a>
+        <button class="textLink" data-av="market">Anúncios</button>
+        <a href="#studio">Studio 3D</a>
+        <button id="garage">Garagem <b id="favCount">0</b></button>
+      </nav>
+      <div class="av-account">
+        <button id="account" data-av="account">Entrar</button>
+        <button class="primary" data-av="create">Anunciar <span>→</span></button>
+      </div>
+    </header>
+    <main>
+      <div id="offline" hidden>Abra o link do AutoVerse na internet para usar as contas e os anúncios.</div>
+      <section id="home" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">SIGNATURE COLLECTION / 001</p>
+          <h1>Presença <br>absoluta.</h1><p>Mercedes-Benz S63 · Brabus</p>
+        </div>
+        <div class="hero-render" id="heroStage">
+          <img id="heroModel" fetchpriority="high" src="assets/colecao/s63-capa.webp" alt="Mercedes S63 Brabus vista de frente e de lado, renderizada a partir do modelo 3D">
+        </div>
+        <div class="hero-cta">
+          <a class="primary" href="#studio">Personalizar o Brabus →</a>
+          <a href="#catalog">Explorar coleção ↓</a>
+        </div>
+        <div class="hero-foot">
+          <span>DESIGN / PERFORMANCE / TECNOLOGIA</span><span>01 / S63</span>
+        </div>
+      </section>
+      <section class="stats">
+        <div>
+          <strong id="totalModels">05</strong><small>MODELOS SELECIONADOS</small>
+        </div>
+        <div>
+          <strong>1.360 <i>cv</i></strong><small>POTÊNCIA MÁXIMA DA COLEÇÃO</small>
+        </div>
+        <div>
+          <strong>03</strong><small>MARCAS ICÔNICAS</small>
+        </div>
+      </section>
+      <section id="catalog" class="catalog">
+        <p class="eyebrow">02 / CURADORIA AUTOMOTIVA</p>
+        <h2>Encontre sua próxima <em>paixão.</em></h2>
+        <div class="choices" role="group" aria-label="Origem dos veículos">
+          <button data-list="todos" aria-pressed="true">Todos</button>
+          <button data-list="colecao" aria-pressed="false">Coleção</button>
+          <button data-list="anuncios" aria-pressed="false">Particulares <b id="nAds">0</b></button>
+          <button data-av="refresh" title="Atualizar a lista" id="reloadAds">Atualizar ↻</button>
+        </div>
+        <div class="filters">
+          <label>Pesquisar<input id="search" placeholder="Modelo, marca ou cidade"></label>
+          <label>Marca<select id="brand"><option value="">Todas</option></select></label>
+          <label>Categoria<select id="type"><option value="">Todas</option></select></label>
+          <label>Ordenar<select id="sort"><option value="default">Destaques</option><option value="price">Menor preço</option><option value="power">Maior potência</option></select></label>
+          <label class="only3d"><input id="only3d" type="checkbox"> Com 3D</label>
+          <button id="reset">Limpar</button>
+        </div>
+        <div class="results">
+          <span id="count" aria-live="polite"></span>
+          <button id="compare">Comparar (0)</button>
+        </div>
+        <div id="salesBanner" hidden></div>
+        <section id="orders" hidden>
+        </section>
+        <div id="cards" class="cards">
+        </div>
+      </section>
+      <section class="editorial">
+        <div>
+          <p class="eyebrow">THE AUTOVERSE PHILOSOPHY</p>
+          <h2>Mais que máquinas.<br>Uma forma de sentir.</h2>
+        </div>
+        <div>
+          <p>Da engenharia à expressão individual, explore o universo da performance e descubra o que torna cada veículo único.</p>
+          <a class="primary" href="#studio">Conheça o Design Lab →</a>
+        </div>
+      </section>
+      <section id="studio" class="catalog studio">
+        <p class="eyebrow">03 / DESIGN LAB</p>
+        <h2>O futuro toma <em>forma.</em></h2>
+        <p class="muted" id="studioHint">Escolha o modelo e personalize o acabamento.</p>
+        <div class="studio-grid">
+          <div class="stage" data-light="studio">
+            <div id="studioLoading" role="status" hidden><i aria-hidden="true"></i><span>Carregando 3D</span></div>
+            <canvas id="car3d" hidden tabindex="0" aria-label="Mercedes S63 Brabus. Use as setas para girar."></canvas>
+            <div id="studioPhoto" hidden></div>
+            <div id="inspection" hidden>
+              <img id="openPhoto" alt="">
+              <span>Vista ilustrativa · Cor original</span>
+            </div>
+            <div id="stillTools" hidden>
+              <button data-still="left" aria-pressed="false">Porta esq.</button>
+              <button data-still="right" aria-pressed="false">Porta dir.</button>
+              <button data-still="rearleft" aria-pressed="false" hidden>Traseira esq.</button>
+              <button data-still="rearright" aria-pressed="false" hidden>Traseira dir.</button>
+              <button data-still="hood" aria-pressed="false">Capô</button>
+              <button data-still="trunk" aria-pressed="false">Porta-malas</button>
+              <button id="photoToggle" aria-pressed="false">Ver compartimentos abertos</button>
+            </div>
+            <button id="fullscreen" class="fullscreen">Tela cheia ⛶</button>
+            <span class="stage-label">AV / S63 BRABUS · SIGNATURE STUDIO</span>
+            <div id="parts" role="group" aria-label="Abrir ou fechar as peças do veículo" hidden>
+              <button data-part="left" aria-pressed="false" title="Porta esquerda">Porta esq.</button>
+              <button data-part="right" aria-pressed="false" title="Porta direita">Porta dir.</button>
+              <button data-part="rearleft" aria-pressed="false" hidden>Traseira esq.</button>
+              <button data-part="rearright" aria-pressed="false" hidden>Traseira dir.</button>
+              <button data-part="hood" aria-pressed="false">Capô</button>
+              <button data-part="trunk" aria-pressed="false">Porta-malas</button>
+              <button id="openAll">Abrir tudo</button>
+              <button id="lamps" aria-pressed="false">Faróis</button>
+            </div>
+          </div>
+          <aside class="studio-controls">
+            <h3 id="studioTitle">Seu Brabus.</h3>
+            <label>Modelo<select id="model"></select></label>
+            <div class="camera-buttons">
+              <button data-camera="home" aria-label="Vista em perspectiva">¾</button>
+              <button data-camera="front">Frente</button>
+              <button data-camera="side">Lateral</button>
+              <button data-camera="rear">Traseira</button>
+            </div>
+            <p id="studioStatus" role="status" class="muted"></p>
+            <div class="tools" role="group" aria-label="Personalização">
+              <button data-tool="body" aria-pressed="true" aria-controls="bodyPanel">Pintura</button>
+              <button data-tool="rim" aria-pressed="false" aria-controls="rimPanel">Rodas</button>
+              <button data-tool="aero" aria-pressed="false" aria-controls="aeroPanel">Bodykit</button>
+            </div>
+            <div class="settings-panel" id="bodyPanel">
+              <div class="tone-row"><span id="paintName"></span><label title="Escolher outra cor">Cor livre<input id="paint" type="color" value="#a8a8a8"></label></div>
+              <div class="paint-presets" id="colors" role="group" aria-label="Cores de fábrica e especiais"></div>
+              <label>Acabamento<select id="finish"><option value="metal">Metálico</option><option value="gloss">Brilhante</option><option value="matte">Fosco</option></select></label>
+            </div>
+            <div class="settings-panel" id="rimPanel" hidden>
+              <div class="tone-row"><span>Cor dos aros</span><label title="Escolher outra cor para os aros">Cor livre<input id="rimColor" type="color" value="#353638"></label></div>
+              <div class="paint-presets" id="rimColors" role="group" aria-label="Cores das rodas"></div>
+              <label>Rodas<select id="wheels"></select></label>
+            </div>
+            <div class="settings-panel" id="aeroPanel" hidden>
+              <p class="muted">Combine as peças do kit aerodinâmico.</p>
+              <div id="kits"></div>
+              <button id="stockKit">Remover bodykit</button>
+            </div>
+            <details class="options">
+              <summary>Zoom, luz e câmera</summary>
+              <label>Zoom<input id="zoom" type="range" min="65" max="145" value="100"></label>
+              <label>Iluminação<select id="lighting"><option value="studio">Estúdio</option><option value="night">Noturna</option><option value="day">Diurna</option></select></label>
+              <label id="qualityLabel">Qualidade<select id="quality"><option value="auto">Adaptativa</option><option value="low">Leve</option><option value="high">Alta</option></select></label>
+              <button id="rotate" aria-pressed="false">Rotação automática</button>
+              <button id="viewreset">Restaurar câmera</button>
+            </details>
+            <button id="openBrabus" class="primary">Simular compra →</button>
+            <div class="save-tools"><button id="saveConfig" title="Salvar configuração deste modelo">Salvar</button><button id="loadConfig" title="Carregar configuração deste modelo">Carregar</button></div>
+            <button id="resetStyle">Restaurar original</button>
+            <a class="glb-link model-file" hidden></a>
+            <a href="assets/brabus.glb" download class="glb-link">Baixar GLB original · 42,7 MB ↓</a>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <b>AUTOVERSE</b><span id="dbLabel">Modo de demonstração</span><span>Projeto acadêmico · Coleção ilustrativa e anúncios de usuários · Sem pagamentos</span>
+    </footer>
+    <dialog id="modal" aria-labelledby="dialog-title">
+      <button class="close" aria-label="Fechar">×</button>
+      <div id="detail">
+      </div>
+    </dialog>
+    <dialog id="hub" aria-labelledby="hub-title">
+      <div class="hub-head"><span class="eyebrow">AUTOVERSE &nbsp; / &nbsp; <span id="sectionName"></span></span><button type="button" aria-label="Fechar painel" data-av="close">×</button></div>
+      <div id="screen"></div>
+      <div id="feedback" role="status" hidden></div>
+    </dialog>
+    <div id="toast" role="status">
+    </div>
+  </body>
+</html>
