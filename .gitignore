@@ -1,0 +1,11 @@
+.env
+.env.*
+.vercel/
+node_modules/
+dados/
+server/projeto.json
+*.sqlite*
+*.key
+*.log
+.DS_Store
+public/assets/brabus.glb
